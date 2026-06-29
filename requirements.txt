@@ -1,0 +1,43 @@
+# ══════════════════════════════════════════════════════════════════
+# NLP → Neo4j Knowledge Graph — Python Dependencies
+# ══════════════════════════════════════════════════════════════════
+# Install all at once:
+#   pip install -r requirements.txt
+#
+# Then download the required spaCy model:
+#   python -m spacy download en_core_web_lg
+# ══════════════════════════════════════════════════════════════════
+
+# ── Core ML / NLP ──────────────────────────────────────────────────
+torch>=2.0.0
+transformers>=4.40.0
+accelerate>=1.1.0
+sentencepiece>=0.1.99
+spacy>=3.7.0,<4.0.0
+spacy-lookups-data>=1.0.3
+
+# ── Graph Database ──────────────────────────────────────────────────
+neo4j>=5.0.0
+
+# ── Fuzzy Entity Deduplication ──────────────────────────────────────
+rapidfuzz>=3.0.0
+
+# ── HuggingFace Datasets (for REBEL benchmark test) ─────────────────
+datasets>=2.14.0
+
+# ── Data / Utilities ────────────────────────────────────────────────
+# (These are part of Python stdlib — listed for clarity)
+# json, re, os, argparse, dataclasses, collections, pathlib, unicodedata
+
+# ══════════════════════════════════════════════════════════════════
+# Optional — Apple Silicon (MPS) acceleration
+# ══════════════════════════════════════════════════════════════════
+# torch is already listed above — MPS support is built in for
+# torch >= 2.0 on macOS with Apple Silicon. No extra package needed.
+
+# ══════════════════════════════════════════════════════════════════
+# Optional — CUDA GPU acceleration
+# ══════════════════════════════════════════════════════════════════
+# For CUDA, install the correct torch build from:
+# https://pytorch.org/get-started/locally/ e.g.:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu121
